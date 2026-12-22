@@ -1,0 +1,67 @@
+/* Turbo Tumble GP — page shell. The game itself is one 1280x720 canvas,
+   scaled to fit the window while keeping its 16:9 shape. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #2c4a7c 0%, rgba(44, 74, 124, 0) 60%),
+    linear-gradient(180deg, #101c33 0%, #0a1222 100%);
+  color: #eaf2ff;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  /* Fit inside the viewport, never distort: width drives, height follows. */
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #79c7ee;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+  #game {
+    border-radius: 14px;
+    outline: 3px solid rgba(255, 210, 63, 0.35);
+    outline-offset: -3px;
+  }
+}
+
+#fallback {
+  display: none;
+  max-width: 34rem;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.no-canvas #game {
+  display: none;
+}
+
+.no-canvas #fallback {
+  display: block;
+}
